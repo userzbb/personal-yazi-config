@@ -1,0 +1,29 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[opener]
+# 默认编辑器（o / Enter 打开）：nvim，占用终端前台
+edit = [
+	{ run = "nvim %s", desc = "nvim", for = "windows", block = true },
+]
+omp = [
+	{ run = "omp --resume", desc = "omp --resume", for = "windows", block = true },
+]
+# 悬停/选中的文件夹：直接把该文件夹作为 omp 的工作目录去恢复会话，无需先进入
+omp-dir = [
+	{ run = "omp --resume --cwd=%s1", desc = "omp --resume", for = "windows", block = true },
+]
+zed = [
+	{ run = "zed %s", desc = "Zed", for = "windows", orphan = true },
+]
+
+[open]
+# 置前规则：o 用 use 中第一个（edit → nvim），O 弹出所有可选项
+prepend_rules = [
+	# 文件夹：nvim / omp 恢复会话 / Zed / 资源管理器打开 / 定位
+	{ mime = "folder/*", use = [ "edit", "omp-dir", "zed", "open", "reveal" ] },
+	# 文本与代码
+	{ mime = "text/*", use = [ "edit", "omp", "zed", "reveal" ] },
+	{ mime = "application/{json,ndjson,javascript,wine-extension-ini}", use = [ "edit", "omp", "zed", "reveal" ] },
+	# 空文件
+	{ mime = "inode/empty", use = [ "edit", "omp", "zed", "reveal" ] },
+]
